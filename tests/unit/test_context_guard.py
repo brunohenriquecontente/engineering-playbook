@@ -439,6 +439,22 @@ class TestPushRevisions(unittest.TestCase):
         cmd = 'gh pr create --body "does x\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)"'
         self.assertIsNotNone(cg._check_ai_attribution(cmd))
 
+    def test_forge_api_call_with_attribution_blocks(self):
+        line = 'Generated with [Claude Code](https://claude.com/claude-code)'
+        for cmd in (f'gh api -X POST repos/o/r/pulls -f body="{line}"',
+                    f'glab api -X PUT projects/1/merge_requests/2 -f description="{line}"',
+                    f"glab api -X POST projects/1/merge_requests --input - <<'EOF'\n"
+                    f'{{"description": "{line}"}}\nEOF'):
+            with self.subTest(cmd=cmd):
+                self.assertIsNotNone(cg._check_ai_attribution(cmd))
+
+    def test_forge_api_call_without_attribution_passes(self):
+        for cmd in ('gh api repos/o/r/pulls',
+                    'glab api "projects/1/merge_requests?state=opened"',
+                    'glab api -X PUT projects/1/merge_requests/2 -f description="fix: y"'):
+            with self.subTest(cmd=cmd):
+                self.assertIsNone(cg._check_ai_attribution(cmd))
+
     def test_pr_create_without_attribution_passes(self):
         self.assertIsNone(cg._check_ai_attribution('gh pr create --title x --body "fix: y"'))
 

@@ -1149,7 +1149,7 @@ line. The Antigravity adapter's `commit-msg` hook applies the same rule through
 `scripts/check_commit_message.py`. It is checked at three points:
 
 - **Before the command** (`git commit`/`merge`/`tag`/`notes`, `gh pr|issue`,
-  `glab mr`, `az repos pr`): the raw command, including any script in it that
+  `glab mr`, `gh api`, `glab api`, `az repos pr`): the raw command, including any script in it that
   writes the message, plus any message or body file it names (`-F`, `--file`,
   `--template`, `--body-file`, `--description @file`).
 - **After a command that writes history** (`commit`, `commit-tree`, `merge`,

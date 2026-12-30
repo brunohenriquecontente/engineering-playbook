@@ -350,6 +350,7 @@ PUBLISH_CMD_RE = re.compile(
     _GIT_PREFIX + r'(?:commit|merge|tag|notes)\b'
     r'|\bgh\s+(?:pr|issue)\s+(?:create|edit|comment)\b'
     r'|\bglab\s+mr\s+(?:create|update|note)\b'
+    r'|\b(?:gh|glab)\s+api\b'
     r'|\baz\s+repos\s+pr\s+(?:create|update)\b',
     re.IGNORECASE,
 )
